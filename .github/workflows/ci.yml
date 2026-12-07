@@ -18,3 +18,20 @@ jobs:
  
       - name: Validate HTML Structure
         run: |
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+          echo "Basic HTML structure is valid"
+ 
+  test:
+    name: Run Website Tests
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+ 
+      - name: Test Required Content
+        run: |
+          grep -qi "University Portal" index.html
+          grep -qi "Department of Computer Science" index.html
+          echo "All content tests passed"
